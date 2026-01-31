@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIVA | Premium Women's Fashion & Style</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Montserrat Font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #f8d7e6;
+            --secondary-pink: #f4b6d0;
+            --accent-pink: #e75480;
+            --dark-pink: #d14a6c;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --light-gray: #f9f9f9;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.12);
+            --border-radius: 12px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles with Animation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        /* Logo Styles */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo-image {
+            width: 140px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--dark-pink));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            border-radius: 6px;
+            padding: 8px;
+            transform-style: preserve-3d;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(231, 84, 128, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .logo-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .logo-image:hover::before {
+            left: 100%;
+        }
+
+        .logo-image:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(231, 84, 128, 0.4);
+        }
+
+        .logo-main {
+            font-size: 32px;
+            line-height: 1;
+            letter-spacing: 1.5px;
+            transform: translateZ(20px);
+            font-weight: 900;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 3px;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+            transform: translateZ(10px);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 35px;
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-pink);
+            transition: width 0.4s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-pink);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--accent-pink);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Hero Section with Animation */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--secondary-pink) 100%);
+            padding: 160px 0 100px;
+            text-align: center;
+            color: var(--text-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) translateX(0px); }
+            100% { transform: translateY(-100px) translateX(-100px); }
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+            opacity: 0;
+            animation: fadeInUp 1s 0.3s forwards;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--text-light);
+            opacity: 0;
+            animation: fadeInUp 1s 0.6s forwards;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-pink);
+            color: var(--white);
+            padding: 18px 40px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 1s 0.9s forwards;
+            box-shadow: 0 8px 20px rgba(231, 84, 128, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(231, 84, 128, 0.4);
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .cta-button:hover::after {
+            left: 100%;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Affiliate Disclosure */
+        .affiliate-disclosure {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 40px 0;
+            font-size: 14px;
+            color: var(--text-light);
+            border-left: 4px solid var(--accent-pink);
+            opacity: 0;
+            animation: fadeIn 1s 1.2s forwards;
+            box-shadow: var(--shadow);
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin: 80px 0 50px;
+            font-size: 42px;
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 1s forwards;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--secondary-pink));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Product Showcase with Images */
+        .product-showcase {
+            background-color: var(--light-gray);
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .product-card:nth-child(7) { animation-delay: 0.7s; }
+        .product-card:nth-child(8) { animation-delay: 0.8s; }
+        .product-card:nth-child(9) { animation-delay: 0.9s; }
+        .product-card:nth-child(10) { animation-delay: 1.0s; }
+        .product-card:nth-child(11) { animation-delay: 1.1s; }
+        .product-card:nth-child(12) { animation-delay: 1.2s; }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-img {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            background-size: cover;
+            background-position: center;
+            background-color: var(--primary-pink);
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.1));
+            z-index: 1;
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(231, 84, 128, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .product-card:hover .product-overlay {
+            background: rgba(231, 84, 128, 0.1);
+        }
+
+        .quick-view-btn {
+            background-color: var(--white);
+            color: var(--accent-pink);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 3;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-card:hover .quick-view-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .quick-view-btn:hover {
+            background-color: var(--accent-pink);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .product-details {
+            padding: 25px;
+            position: relative;
+        }
+
+        .product-category {
+            color: var(--accent-pink);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .product-details h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            height: 50px;
+            overflow: hidden;
+            transition: var(--transition);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .product-card:hover .product-details h3 {
+            color: var(--accent-pink);
+        }
+
+        .product-price {
+            color: var(--accent-pink);
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-price::before {
+            content: '→';
+            margin-right: 8px;
+            font-weight: 700;
+        }
+
+        .amazon-btn {
+            display: block;
+            background: linear-gradient(90deg, #ff9900, #ffad33);
+            color: var(--white);
+            text-align: center;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .amazon-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 153, 0, 0.3);
+        }
+
+        .amazon-btn i {
+            margin-right: 8px;
+            transition: var(--transition);
+        }
+
+        .amazon-btn:hover i {
+            transform: rotate(10deg);
+        }
+
+        /* Style Tips Section */
+        .style-tips {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .tip-card {
+            background-color: var(--white);
+            padding: 35px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--accent-pink);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        .tip-card:nth-child(1) { animation-delay: 0.2s; }
+        .tip-card:nth-child(2) { animation-delay: 0.4s; }
+        .tip-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .tip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .tip-icon {
+            font-size: 40px;
+            color: var(--accent-pink);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .tip-card:hover .tip-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .tip-card h3 {
+            margin-bottom: 15px;
+            font-size: 24px;
+            transition: var(--transition);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .tip-card:hover h3 {
+            color: var(--accent-pink);
+        }
+
+        .tip-card p {
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--text-light);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            animation: float 25s linear infinite reverse;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 20px;
+            font-size: 42px;
+            position: relative;
+            font-weight: 800;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: var(--text-light);
+            font-size: 18px;
+            position: relative;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            position: relative;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 18px 20px;
+            border: none;
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            font-weight: 400;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .newsletter-form button {
+            background-color: var(--accent-pink);
+            color: var(--white);
+            border: none;
+            padding: 0 30px;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(231, 84, 128, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--dark-pink);
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 80px 0 30px;
+            position: relative;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 25px;
+            font-size: 24px;
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-pink);
+        }
+
+        .footer-col p, .footer-col a {
+            color: #cccccc;
+            margin-bottom: 12px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 400;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-pink);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 12px;
+            transition: var(--transition);
+            color: var(--white);
+            font-size: 18px;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent-pink);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaaaaa;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-pink);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(231, 84, 128, 0.4);
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 44px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .logo-image {
+                width: 120px;
+                height: 55px;
+            }
+            
+            .logo-main {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(255, 255, 255, 0.98);
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 999;
+                backdrop-filter: blur(10px);
+            }
+
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
+            .hero {
+                padding: 140px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                border-radius: var(--border-radius);
+                margin-bottom: 15px;
+            }
+
+            .newsletter-form button {
+                border-radius: var(--border-radius);
+                padding: 18px;
+            }
+            
+            .logo-image {
+                width: 110px;
+                height: 50px;
+            }
+            
+            .logo-main {
+                font-size: 26px;
+            }
+            
+            .logo-sub {
+                font-size: 9px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+                margin: 60px 0 40px;
+            }
+            
+            .product-details h3 {
+                height: auto;
+                min-height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <div class="logo-image">
+                    <div class="logo-main">ZIVA</div>
+                    <div class="logo-sub">PREMIUMQUALITY</div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Shop Products</a></li>
+                    <li><a href="#tips">Style Tips</a></li>
+                    <li><a href="#newsletter">Newsletter</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Elevate Your Style with Premium Fashion</h1>
+            <p>Discover curated fashion collections and style inspiration. ZIVA brings you the latest trends in women's fashion with handpicked Amazon finds.</p>
+            <a href="#products" class="cta-button">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Affiliate Disclosure -->
+    <div class="container">
+        <div class="affiliate-disclosure">
+            <p><strong>Disclosure:</strong> ZIVA is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate, we earn from qualifying purchases.</p>
+        </div>
+    </div>
+
+    <!-- Product Showcase -->
+    <section class="product-showcase" id="products">
+        <div class="container">
+            <h2 class="section-title">Curated Fashion Collection</h2>
+            <div class="products">
+                <!-- Product 1 - Women's Fashion Top -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/71hzMyn+UrL._AC_SX466_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Tops</span>
+                        <h3>Women's Elegant Floral Top - Summer Fashion</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/4t67u6t" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 2 - Women's Casual Blazer -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/61Cbt8PhLLL._AC_SY500_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Outerwear</span>
+                        <h3>Women's Casual Blazer - Office & Casual Wear</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/4k7Cpeo" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 3 - Women's Fashion Shoes -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/718-wp5M8EL._AC_SY575_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Footwear</span>
+                        <h3>Women's Comfort Shoes - Walking & Casual</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/4anXCxk" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 4 - Women's Handbag -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/61xRtzcsIiL._AC_SY575_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Accessories</span>
+                        <h3>Women's Fashion Handbag - Leather Style</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/4qaGcsS" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 5 - Women's Jewelry Set -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/61byaBXKP2L._AC_SY395_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Jewelry</span>
+                        <h3>Women's Jewelry Set - Necklace & Earrings</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/49SjzEM" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 6 - Women's Sunglasses -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/61L3eIkazrL._AC_SY395_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Accessories</span>
+                        <h3>Women's Fashion Sunglasses - UV Protection</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/4a5gW0Z" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 7 - Women's Fashion Scarf -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/71s-06J4MnL._AC_SY606_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Accessories</span>
+                        <h3>Women's Silk Scarf - Floral Pattern</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/49TwXIE" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 8 - Women's Sun Hat -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/515XlZkW2UL._AC_SY606_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Accessories</span>
+                        <h3>Women's Summer Sun Hat - Beach Style</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/4anYGRQ" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 9 - Women's Fashion Socks -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/61YwMKt8N0L._AC_SY445_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Hosiery</span>
+                        <h3>Women's Fashion Socks - Comfort & Style</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/3NProTa" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 10 - Women's Fashion Watch -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/41dICcJ5pJL._AC_SY445_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Accessories</span>
+                        <h3>Women's Elegant Watch - Minimalist Design</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/4qQwwon" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 11 - Women's Fashion Umbrella -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/51WLNCmzhvL._AC_SY445_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Accessories</span>
+                        <h3>Women's Fashion Umbrella - Compact Design</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/4qL4URC" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+                <!-- Product 12 - Women's Fashion Gloves -->
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://m.media-amazon.com/images/I/71eR9VRss7L._AC_SY606_.jpg');">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">Accessories</span>
+                        <h3>Women's Winter Gloves - Touchscreen Compatible</h3>
+                        <div class="product-price">Check Price on Amazon</div>
+                        <a href="https://amzn.to/4taPszV" target="_blank" class="amazon-btn"><i class="fab fa-amazon"></i> View on Amazon</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Style Tips -->
+    <section class="style-tips" id="tips">
+        <div class="container">
+            <h2 class="section-title">Style Expertise & Tips</h2>
+            <div class="tips-container">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Master Color Coordination</h3>
+                    <p>Learn professional techniques to mix and match colors for stunning outfits that express your unique personality and style.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Build Versatile Wardrobe</h3>
+                    <p>Create multiple stylish outfits from minimal pieces by mastering the art of mixing and matching with strategic planning.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Seasonal Transition Guide</h3>
+                    <p>Professional tips for transitioning your wardrobe between seasons while maintaining style and practicality with key pieces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" id="newsletter">
+        <div class="container">
+            <h2>Stay Ahead in Fashion</h2>
+            <p>Subscribe to our exclusive newsletter for weekly fashion insights, special deals, and priority access to new collections.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <div class="logo-image" style="background: var(--accent-pink); margin-bottom: 20px; width: 150px; height: 65px;">
+                        <div class="logo-main">ZIVA</div>
+                        <div class="logo-sub">PREMIUMQUALITY</div>
+                    </div>
+                    <p>Your premier destination for curated women's fashion and expert style guidance. We connect you with the finest Amazon fashion discoveries.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Navigation</h3>
+                    <a href="#home">Home</a>
+                    <a href="#products">Shop Products</a>
+                    <a href="#tips">Style Tips</a>
+                    <a href="#newsletter">Newsletter</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal Information</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> hello@zivastyle.com</p>
+                    <p>Connect with us on social media for daily inspiration and exclusive content</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ZIVA Fashion & Style. All rights reserved.</p>
+                <p>This site contains affiliate links to products. We may receive a commission for purchases made through these links.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailInput = this.querySelector('input[type="email"]');
+            if (emailInput.value) {
+                // Show success animation
+                const button = this.querySelector('button');
+                const originalText = button.textContent;
+                button.textContent = 'Subscribed!';
+                button.style.backgroundColor = '#4CAF50';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.backgroundColor = '';
+                    emailInput.value = '';
+                }, 2000);
+            }
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Scroll to top button visibility
+            const scrollTopBtn = document.getElementById('scrollTop');
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        // Scroll to top functionality
+        const scrollTopBtn = document.getElementById('scrollTop');
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animate elements on scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.product-card, .tip-card, .section-title');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        // Initial call to check elements in view on page load
+        window.addEventListener('load', animateOnScroll);
+
+        // Product card hover animation enhancement
+        const productCards = document.querySelectorAll('.product-card');
+        productCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)';
+                this.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.08)';
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Quick View button functionality
+        const quickViewButtons = document.querySelectorAll('.quick-view-btn');
+        quickViewButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('h3').textContent;
+                const amazonLink = productCard.querySelector('.amazon-btn').href;
+                const productImage = productCard.querySelector('.product-img').style.backgroundImage.slice(5, -2);
+                
+                // Create quick view modal
+                const modal = document.createElement('div');
+                modal.style.position = 'fixed';
+                modal.style.top = '0';
+                modal.style.left = '0';
+                modal.style.width = '100%';
+                modal.style.height = '100%';
+                modal.style.backgroundColor = 'rgba(0,0,0,0.8)';
+                modal.style.display = 'flex';
+                modal.style.alignItems = 'center';
+                modal.style.justifyContent = 'center';
+                modal.style.zIndex = '2000';
+                modal.style.opacity = '0';
+                modal.style.transition = 'opacity 0.3s ease';
+                
+                setTimeout(() => {
+                    modal.style.opacity = '1';
+                }, 10);
+                
+                modal.innerHTML = `
+                    <div style="background: white; padding: 40px; border-radius: ${getComputedStyle(document.documentElement).getPropertyValue('--border-radius')}; max-width: 500px; width: 90%; position: relative;">
+                        <button style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--accent-pink);">×</button>
+                        <div style="height: 200px; background-image: url('${productImage}'); background-size: cover; background-position: center; border-radius: 8px; margin-bottom: 20px;"></div>
+                        <h3 style="margin-bottom: 20px; color: var(--accent-pink); font-family: 'Montserrat', sans-serif; font-weight: 700;">${productName}</h3>
+                        <p style="margin-bottom: 25px; color: var(--text-light); font-family: 'Montserrat', sans-serif;">This premium fashion item is available on Amazon with free shipping options. Click the button below to view detailed product information, customer reviews, and pricing on Amazon.</p>
+                        <a href="${amazonLink}" target="_blank" style="display: inline-block; background: linear-gradient(90deg, #ff9900, #ffad33); color: white; padding: 15px 30px; border-radius: ${getComputedStyle(document.documentElement).getPropertyValue('--border-radius')}; text-decoration: none; font-weight: 600; transition: all 0.3s; font-family: 'Montserrat', sans-serif;">View Product on Amazon</a>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Close modal when clicking X or outside
+                modal.querySelector('button').addEventListener('click', () => {
+                    modal.style.opacity = '0';
+                    setTimeout(() => {
+                        document.body.removeChild(modal);
+                    }, 300);
+                });
+                
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.style.opacity = '0';
+                        setTimeout(() => {
+                            document.body.removeChild(modal);
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Add subtle animation to logo on page load
+        window.addEventListener('load', () => {
+            const logo = document.querySelector('.logo-image');
+            setTimeout(() => {
+                logo.style.transform = 'translateY(0) scale(1)';
+            }, 500);
+        });
+
+        // Image loading optimization
+        const productImages = document.querySelectorAll('.product-img');
+        productImages.forEach(img => {
+            // Add loading animation
+            img.style.position = 'relative';
+            
+            // Create loading spinner
+            const spinner = document.createElement('div');
+            spinner.style.position = 'absolute';
+            spinner.style.top = '50%';
+            spinner.style.left = '50%';
+            spinner.style.transform = 'translate(-50%, -50%)';
+            spinner.style.width = '30px';
+            spinner.style.height = '30px';
+            spinner.style.border = '3px solid rgba(231, 84, 128, 0.3)';
+            spinner.style.borderTop = '3px solid var(--accent-pink)';
+            spinner.style.borderRadius = '50%';
+            spinner.style.animation = 'spin 1s linear infinite';
+            
+            // Add spin animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes spin {
+                    0% { transform: translate(-50%, -50%) rotate(0deg); }
+                    100% { transform: translate(-50%, -50%) rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            img.appendChild(spinner);
+            
+            // Remove spinner when image loads
+            const bgImage = img.style.backgroundImage.slice(5, -2);
+            const image = new Image();
+            image.src = bgImage;
+            image.onload = () => {
+                spinner.style.display = 'none';
+            };
+        });
+    </script>
+</body>
+</html>
